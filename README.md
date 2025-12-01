@@ -1,6 +1,32 @@
-Abstract
-------
-Path planning in grid maps, arising from various applications, has garnered significant attention. Existing methods, such as A*, Dijkstra, and their variants, work well for small-scale maps but fail to address large-scale ones due to high search time and memory consumption. Recently, Large Language Models (LLMs) have shown remarkable performance in path planning but still suffer from spatial illusion and poor planning performance. Among all the works, LLM-A* [1] leverages LLM to generate a series of waypoints and then uses A* to plan the paths between the neighboring waypoints. In this way, the complete path is constructed. However, LLM-A* still suffers from high computational time for large-scale maps. To fill this gap, we conducted a deep investigation into LLM-A* and found its bottleneck, resulting in limited performance. Accordingly, we design an innovative LLM-enhanced algorithm, abbr. as iLLM-A*. iLLM-A* includes 3 carefully designed mechanisms, including the optimization of A*, an incremental learning method for LLM to generate high-quality waypoints, and the selection of the appropriate waypoints for A* for path planning. Finally, a comprehensive evaluation on various grid maps shows that, compared with LLM-A*, iLLM-A* 1) achieves more than 1000× speedup on average, and up to 2349.5× speedup in the extreme case, 2) saves up to 58.6% of the memory cost, 3) achieves both obviously shorter path length and lower path length standard deviation.
+# iLLM-A*
+
+## 📝 Abstract
+
+Path planning in grid maps is a fundamental problem in a broad range of applications including robot and vehicle scheduling, navigation service, and human mobility modeling. Existing works primarily fall into traditional algorithms and learning-based algorithms:
+
+* **Traditional algorithms:** Generally guarantee completeness or optimality but demand ultra-high computational and memory costs in large-scale maps.
+* **Learning-based algorithms:** Exploit priors to reduce computation but rely on task-specific pretraining and face scalability issues.
+* **Existing LLM-enhanced methods:** While LLMs have shown strong reasoning capacity, they often suffer from spatial illusion, unstable performance, long runtimes, and large memory occupation.
+
+Observing both the advantages and limitations of the SOTA LLM-enhanced algorithms, we propose **iLLM-A***. This is an innovative LLM-enhanced efficient path planning algorithm designed for large-scale environments. iLLM-A* leverages the base LLM **without fine-tuning**, which bears the advantage of scalability.
+
+## 🚀 Methodology
+
+iLLM-A* addresses the limitations of SOTA methods by integrating four key modules:
+
+1.  **Optimal Standard A***
+2.  **Waypoint Generating by Incremental Learning-Based LLM**
+3.  **Appropriate Waypoint Selection**
+4.  **Circle-based Neighboring Waypoint Connection**
+
+## 📊 Performance
+
+Comprehensive evaluations were conducted using a set of synthetic maps and widely-adopted benchmarking maps related to 6 scenarios. compared with traditional, learning-based, and SOTA LLM-Enhanced baselines:
+
+* **Speed:** Achieved **28.46 – 1050× speedup** compared with most baselines.
+* **Memory:** Achieved **1.18 – 14.92× memory cost reduction**.
+* **No Pre-training:** Compared with baselines requiring pre-training, iLLM-A* achieves an **8.47× memory reduction** without the need for pre-training.
+* **Robustness:** Extensive evaluations using different LLMs show similar superior performance.
 
 Directory Structure
 ------
